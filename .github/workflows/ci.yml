@@ -1,0 +1,50 @@
+# YYC3 Intelligent Education Platform — CI
+# @version 1.0.0 · 2026-12-30 复活建仓
+# 对齐 YYC³ Knowledge Base CI/CD 最佳实践（v4.8.0）与 Learning-Platform ci.yml 动作钉扎
+# 双端运行：Gitea act_runner（action 镜像仓）与 GitHub Actions 均可直接跑（无 upload-artifact）
+
+name: CI - YYC3 Intelligent Education Platform
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  NODE_VERSION: '20'
+  PNPM_VERSION: '9'
+
+jobs:
+  lint-typecheck-test-build:
+    name: Lint · TypeCheck · Test · Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Type check
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
