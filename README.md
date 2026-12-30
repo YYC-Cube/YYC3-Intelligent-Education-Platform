@@ -1,26 +1,29 @@
 <div align="center">
-  <img src="public/Learning-Platform.png" alt="YYC³ Learning Platform" width="100%" />
+  <img src="public/Learning-Platform.png" alt="YYC³ Intelligent Education Platform" width="100%" />
 </div>
 
 <br/>
 
 <div align="center">
 
-# YanYuCloudCube™ Learning Platform
+# YanYuCloudCube™ Intelligent Education Platform
 
-**五高五标五化五维 · 面向高净值商务用户的智能培训 SaaS 平台**
+**YYC³ 智能教育平台 · 五高五标五化五维 · 面向高净值商务用户的智能培训 SaaS**
 
-[![Deploy](https://github.com/YYC-Cube/yyc3_learning-platform/actions/workflows/deploy.yml/badge.svg)](https://github.com/YYC-Cube/yyc3_learning-platform/actions/workflows/deploy.yml)
-[![Version](https://img.shields.io/badge/version-3.0.0-blue.svg?style=flat-square)](https://github.com/YYC-Cube/yyc3_learning-platform)
+_言启象限 | 语枢未来 · 言启千行代码，语枢万物智能_
+
+[![CI](https://github.com/YYC-Cube/YYC3-Intelligent-Education-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/YYC-Cube/YYC3-Intelligent-Education-Platform/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/version-3.0.0-blue.svg?style=flat-square)]()
 [![License](https://img.shields.io/badge/license-MIT-green.svg?style=flat-square)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D18-339933.svg?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
 [![pnpm](https://img.shields.io/badge/pnpm-9.15-F69220.svg?style=flat-square)](https://pnpm.io)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6.svg?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0-06B6D4.svg?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![React](https://img.shields.io/badge/React-18-61DAFB.svg?style=flat-square&logo=react&logoColor=black)](https://react.dev)
-[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Live-222222.svg?style=flat-square&logo=github)](https://learning-ai.yyc3.top)
 
 </div>
+
+> **项目身份（2026-12-30 复活对齐）**：本仓为 `YYC3-Intelligent-Education-Platform` 独立演进线，与 `YYC3-Learning-Platform`（更名后的主线，进度领先）为**同源姊妹仓、并行维护**，主线特性不自动回流。**远程模型**：`origin` = NAS Gitea 真身（`yyc3/YYC3-Intelligent-Education-Platform`，本日建仓）· `github` = 只读开源镜像；开发一律 Gitea 分支 + PR，禁直推 main。文中 `learning-ai.yyc3.top` 等部署域名属 Learning-Platform 主线，本线暂无独立线上环境。
 
 <br/>
 
@@ -246,6 +249,13 @@ push to main → GitHub Actions
 | Favicon | `public/yyc3-dist/favicon.ico` |
 | PWA Icon (512px) | `public/yyc3-dist/yanyu_cloud_512x512.png` |
 | 全平台图标 | `public/yyc3/` (Android / iOS / macOS / watchOS / Web) |
+
+---
+
+## 安全与技术债（2026-12-30 复活体检）
+
+- `server/routes/auth.ts` / `tests/setup.tsx` / `components/admin/SettingsManagement.tsx` 含**本地开发桩令牌**（`local-dev-token` 等，Mimosa 扫描 high）——上线前必须替换为真实鉴权与环境变量。
+- `docs/YYC3.py` 存在路径拼接（扫描提示路径穿越）——仅作本地文档工具，勿暴露为服务。
 
 ---
 
